@@ -1,0 +1,443 @@
+/* ===========================
+   VARIABLES DE COLOR
+   =========================== */
+
+:root {
+  --verde-primario: #58D77B;
+  --amarillo-suave: #F8EFB6;
+  --verde-oscuro: #317D4D;
+  --verde-claro: #88FC71;
+  --amarillo-fuerte: #F5D754;
+
+  --bg-base: #F8F6EC;
+  --texto-principal: #2E3940;
+}
+
+/* ===========================
+   RESETEO SIMPLE
+   =========================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--texto-principal);
+  /* Un fondo más rico para romper con el blanco plano */
+  background: radial-gradient(circle at top left, #fefce8 0, #f8f6ec 45%, #f5f5f5 100%);
+  min-height: 100vh;
+}
+
+/* Contenedor general */
+
+.wrapper {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* Quitar márgenes por defecto */
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+/* ===========================
+   TIPOGRAFÍA
+   =========================== */
+
+.display-title {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 6vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(20px, 3.5vw, 32px);
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+
+.intro-paragraph {
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 60ch;
+  margin-bottom: 1.75rem;
+}
+
+/* ===========================
+   HEADER Y NAV
+   =========================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: #ffffffd8;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.75rem;
+  gap: 1rem;
+}
+
+/* Estilo para el enlace que envuelve el logo */
+.logo-link {
+    text-decoration: none; 
+    color: inherit; 
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--verde-oscuro);
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 14px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--verde-oscuro);
+  font-weight: 500;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid rgba(49, 125, 77, 0.12);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.main-nav a:hover {
+  background-color: var(--verde-primario);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* ===========================
+   HERO
+   =========================== */
+
+.hero {
+  padding-block: 3rem 2rem;
+}
+
+.hero-content {
+  display: grid;
+  gap: 2rem;
+}
+
+.hero-card {
+  /* CAMBIO: Sutil degradado para darle más profundidad */
+  background: linear-gradient(135deg, #ffffff 0%, #fefce8 100%);
+  border-radius: 24px;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--amarillo-suave);
+  color: var(--verde-oscuro);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hero-badge span {
+  font-size: 18px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Botones */
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--verde-primario);
+  color: #ffffff;
+  box-shadow: 0 12px 25px rgba(88, 215, 123, 0.45);
+}
+
+.btn-primary:hover {
+  background-color: var(--verde-oscuro);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 35px rgba(88, 215, 123, 0.55);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--verde-oscuro);
+  border: 1px solid rgba(49, 125, 77, 0.2);
+}
+
+.btn-ghost:hover {
+  background-color: #ffffff;
+}
+
+/* ===========================
+   SECCIÓN DE HÁBITOS
+   =========================== */
+
+.habits-section {
+  padding-block: 3.5rem 3.5rem; 
+}
+
+.habits-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Tarjetas */
+.habit-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.habit-card {
+  background-color: #ffffff;
+  border-radius: 18px;
+  padding: 1.4rem 1.5rem;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem 1rem;
+  align-items: flex-start;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  height: 100%;
+}
+
+.habit-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.07);
+  /* Borde más notorio en hover */
+  border-color: var(--verde-primario);
+}
+
+.habit-card h3 {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 17px;
+  margin-bottom: 0.15rem;
+}
+
+.habit-card p {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Íconos */
+
+.habit-icon {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+/* ===========================
+   FOOTER
+   =========================== */
+
+.site-footer {
+  background-color: var(--verde-oscuro);
+  color: #ffffff;
+  padding-block: 1.8rem;
+  margin-top: 2rem;
+}
+
+.site-footer .wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-align: center;
+}
+
+.footer-text {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 15px;
+}
+
+.footer-meta {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* ===========================
+   SECCIONES DETALLADAS
+   =========================== */
+
+.detail-section {
+  margin-top: 2rem;
+  margin-bottom: 2.5rem;
+  padding: 2rem 1.75rem;
+  background-color: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  /* Estilo adicional: transición para el hover */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  
+  /* CORRECCIÓN DE SCROLLING: Añade margen superior para evitar que el sticky header lo tape */
+  scroll-margin-top: 6rem; /* 96px de espacio */
+}
+
+.detail-section:hover {
+  transform: translateY(-4px); 
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08); 
+}
+
+.detail-section .section-title {
+  margin-bottom: 0.75rem;
+}
+
+.detail-text {
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+/* Estilo de lista para que se vea más moderno */
+.detail-list {
+  /* Quita los estilos de lista por defecto */
+  list-style: none; 
+  padding-left: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem; 
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.detail-list li {
+  position: relative;
+  /* Espacio para el nuevo ícono */
+  padding-left: 1.7rem; 
+}
+
+.detail-list li::before {
+  content: '✓'; /* Ícono de check como viñeta */
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--verde-primario); 
+  font-weight: 700;
+  font-size: 1.1em;
+  line-height: 1.6; 
+}
+
+
+/* Scroll suave cuando haces click en el menú y el logo */
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+
+@media (min-width: 720px) {
+  .hero-content {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .hero-card {
+    padding-inline: 2.25rem;
+  }
+
+  .habits-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Nuevo breakpoint para móviles grandes/tablets pequeñas */
+@media (min-width: 550px) and (max-width: 719px) {
+  .habits-grid {
+    /* Muestra 2 columnas de tarjetas para usar mejor el espacio horizontal */
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero {
+    padding-top: 2.2rem;
+  }
+
+  /* Ajuste para mejor espaciado móvil en el menú */
+  .main-nav {
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Ajuste para que las secciones detalladas no se vean tan apretadas */
+  .detail-section {
+      padding: 1.5rem 1.25rem;
+  }
+}
